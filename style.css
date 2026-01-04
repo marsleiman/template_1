@@ -1,0 +1,438 @@
+/*
+Theme Name: IAWebness Starter Gutenberg
+Theme URI: https://example.com
+Author: Mariam Sleiman
+Author URI: https://example.com
+Description: Theme base orientado a landing de servicios, rápido y listo para vender. Compatible con Gutenberg.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: iawebness-starter
+Tags: one-column, custom-logo, editor-style, block-styles, featured-images, sticky-post, translation-ready
+*/
+
+/* ---------------------------------------
+   Variables y base
+---------------------------------------- */
+:root{
+  --bg: #0b1020;
+  --surface: #0f172a;
+  --text: #e5e7eb;
+  --muted: #a1a1aa;
+
+  --brand: #6b07e1;
+  --brand-2: #9b5cff;
+
+  --border: rgba(255,255,255,.10);
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  --container: 1100px;
+
+  --h1: clamp(2rem, 4vw, 3.1rem);
+  --h2: clamp(1.5rem, 3vw, 2.2rem);
+  --h3: 1.25rem;
+  --p: 1.05rem;
+
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background:
+    radial-gradient(900px 400px at 10% -10%, rgba(107,7,225,.35), transparent 60%),
+    radial-gradient(700px 350px at 90% 0%, rgba(155,92,255,.20), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .9; }
+img { max-width: 100%; height: auto; }
+hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-4) 0; }
+
+/* ---------------------------------------
+   Layout helpers
+---------------------------------------- */
+.container {
+  width: min(var(--container), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.section {
+  padding: var(--space-6) 0;
+}
+
+.section--tight {
+  padding: var(--space-5) 0;
+}
+
+.badge {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ---------------------------------------
+   Header / Nav
+---------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(11,16,32,.55);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  gap: 1rem;
+}
+
+.site-brand {
+  font-weight: 800;
+  letter-spacing: .2px;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.site-brand .dot{
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 0 0 4px rgba(107,7,225,.15);
+}
+
+.main-nav ul{
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.main-nav a{
+  color: var(--muted);
+  padding: .5rem .75rem;
+  border-radius: 10px;
+}
+.main-nav a:hover{
+  color: var(--text);
+  background: rgba(255,255,255,.03);
+}
+
+/* ---------------------------------------
+   Buttons (Gutenberg + custom)
+---------------------------------------- */
+.wp-block-button__link,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .85rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: linear-gradient(135deg, rgba(107,7,225,1), rgba(155,92,255,1));
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(107,7,225,.25);
+  transition: transform .12s ease, filter .12s ease;
+}
+.wp-block-button__link:hover,
+.btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+.btn--ghost{
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  color: var(--text);
+}
+
+/* ---------------------------------------
+   Typography
+---------------------------------------- */
+h1 { font-size: var(--h1); line-height: 1.1; margin: 0 0 var(--space-2); }
+h2 { font-size: var(--h2); line-height: 1.15; margin: 0 0 var(--space-2); }
+h3 { font-size: var(--h3); margin: 0 0 .5rem; }
+p { font-size: var(--p); margin: 0 0 1rem; color: var(--text); }
+p.muted { color: var(--muted); }
+
+/* ---------------------------------------
+   Hero / Grids
+---------------------------------------- */
+.hero {
+  padding: var(--space-6) 0;
+}
+.hero-grid{
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+.hero-card{
+  padding: var(--space-4);
+}
+.hero-actions{
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+}
+
+.grid-3{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.feature{
+  padding: var(--space-4);
+}
+.feature p{ color: var(--muted); margin: 0; }
+
+.kpis{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.kpi{
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.02);
+}
+.kpi b{
+  display: block;
+  font-size: 1.25rem;
+}
+.kpi span{ color: var(--muted); }
+
+/* ---------------------------------------
+   Blog cards / single
+---------------------------------------- */
+.post-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.post-card{
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-thumb{
+  display: block;
+  border-bottom: 1px solid var(--border);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgba(255,255,255,.02);
+}
+.post-thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.post-thumb--empty{
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(135deg, rgba(107,7,225,.25), rgba(155,92,255,.15)),
+    radial-gradient(200px 120px at 70% 20%, rgba(255,255,255,.08), transparent 70%);
+}
+
+.post-content{
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  flex: 1;
+}
+
+.post-meta{
+  color: var(--muted);
+  font-size: .95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.post-meta a{ color: var(--muted); }
+.post-title{
+  margin: 0;
+  font-size: 1.35rem;
+}
+.post-excerpt{
+  color: var(--muted);
+  margin: 0;
+}
+.post-read{
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.single{
+  max-width: 760px;
+  margin: 0 auto;
+}
+.single-header{
+  margin-bottom: var(--space-3);
+}
+.single-thumb{
+  margin: 0 0 var(--space-4);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.single-thumb img{ display: block; }
+.entry-content{
+  color: var(--text);
+}
+.entry-content p{ color: var(--text); }
+.entry-content a{ color: var(--brand-2); }
+.entry-content h2,
+.entry-content h3{
+  margin-top: var(--space-4);
+}
+.single-footer{
+  margin-top: var(--space-4);
+  color: var(--muted);
+}
+.post-tags a{ color: var(--muted); }
+.search-term{ color: var(--brand-2); }
+
+.search-form{
+  display: flex;
+  gap: .75rem;
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+.search-form label{
+  flex: 1 1 240px;
+}
+.search-form .search-field{
+  width: 100%;
+  padding: .85rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  outline: none;
+}
+.search-form .search-submit{
+  border-radius: 999px;
+  padding: .85rem 1.2rem;
+  border: 1px solid rgba(255,255,255,.15);
+  background: linear-gradient(135deg, rgba(107,7,225,1), rgba(155,92,255,1));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pagination{
+  margin-top: var(--space-4);
+}
+.pagination .page-numbers{
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .5rem .85rem;
+  margin-right: .35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.pagination .current{
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+}
+
+/* ---------------------------------------
+   Footer
+---------------------------------------- */
+.site-footer{
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+.footer-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-nav ul{
+  list-style: none;
+  display: flex;
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+}
+.footer-nav a{
+  color: var(--muted);
+  padding: .35rem .6rem;
+  border-radius: 10px;
+}
+.footer-nav a:hover{
+  color: var(--text);
+  background: rgba(255,255,255,.03);
+}
+
+/* ---------------------------------------
+   Gutenberg defaults (content width)
+---------------------------------------- */
+.wp-site-blocks, .entry-content { width: 100%; }
+.entry-content > * {
+  width: min(var(--container), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* ---------------------------------------
+   Responsive
+---------------------------------------- */
+@media (max-width: 900px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  .grid-3{ grid-template-columns: 1fr; }
+  .kpis{ grid-template-columns: 1fr; }
+  .post-grid{ grid-template-columns: 1fr; }
+  .single{ max-width: 100%; }
+}
